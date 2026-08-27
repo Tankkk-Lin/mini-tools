@@ -79,22 +79,37 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Dominant visual: abstract toolbox collage */}
+            {/* 三個工具預覽（可點進去） */}
             <div
-              className="relative mx-auto aspect-square w-full max-w-[420px] animate-hero-rise lg:max-w-none"
+              className="grid w-full grid-cols-1 gap-3 animate-hero-rise sm:grid-cols-3 lg:grid-cols-1 lg:gap-4"
               style={{ animationDelay: "120ms" }}
-              aria-hidden
             >
-              <div className="animate-float-slow absolute inset-[8%] rounded-[2rem] bg-[#14212b] shadow-[0_30px_60px_-28px_rgba(20,33,43,0.55)]" />
-              <div className="animate-float absolute right-[4%] top-[10%] size-[58%] rounded-full border-[14px] border-[#ff6b4a] bg-[#fff4f0]" />
-              <div className="absolute left-[8%] top-[42%] size-[36%] rounded-full border-[10px] border-[#2ec4b6] bg-[#e8faf7]" />
-              <div className="animate-float-slow absolute bottom-[10%] right-[18%] h-[42%] w-14 rounded-full bg-gradient-to-b from-[#c8f04d] to-[#8fbc2a]" />
-              <div className="absolute left-[18%] top-[18%] rounded-lg bg-[#c8f04d] px-3 py-1.5 font-[family-name:var(--font-syne)] text-sm font-bold text-[#14212b]">
-                GO
-              </div>
-              <div className="absolute bottom-[22%] left-[12%] font-[family-name:var(--font-syne)] text-5xl font-bold text-white/90">
-                25:00
-              </div>
+              {TOOLS.map((tool) => (
+                <Link
+                  key={tool.href}
+                  href={tool.href}
+                  className="group flex items-center gap-4 rounded-2xl border border-[#14212b]/10 bg-white/70 px-4 py-4 backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-[#14212b]/25 hover:bg-white"
+                >
+                  <span
+                    className="flex size-12 shrink-0 items-center justify-center rounded-xl text-lg font-bold text-[#14212b]"
+                    style={{ background: tool.accent }}
+                    aria-hidden
+                  >
+                    {tool.number === "01" ? "轉" : tool.number === "02" ? "鐘" : "籤"}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-bold text-[#14212b]">
+                      {tool.name}
+                    </span>
+                    <span className="mt-0.5 block truncate text-sm text-[#5a6f7e]">
+                      {tool.summary}
+                    </span>
+                  </span>
+                  <span className="shrink-0 text-sm font-semibold text-[#14212b] opacity-60 transition group-hover:translate-x-0.5 group-hover:opacity-100">
+                    →
+                  </span>
+                </Link>
+              ))}
             </div>
           </div>
         </section>

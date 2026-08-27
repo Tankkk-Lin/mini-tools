@@ -1,5 +1,6 @@
 "use client";
 
+import BackHome from "@/components/BackHome";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 type Mode = "focus" | "shortBreak" | "longBreak";
@@ -154,7 +155,8 @@ export default function PomodoroPage() {
   return (
     <div className="min-h-full bg-[radial-gradient(ellipse_at_top,#fff5f0_0%,#fafaf9_45%,#f4f4f5_100%)]">
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-10 px-4 py-10 sm:px-6">
-        <header className="space-y-2 text-center sm:text-left">
+        <header className="space-y-3 text-center sm:text-left">
+          <BackHome />
           <p className="text-sm font-medium tracking-wide text-red-600/80">
             mini小工具箱
           </p>
